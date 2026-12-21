@@ -114,6 +114,17 @@ const cvSysDe = htmlByFile["lebenslauf-systemadministration.html"];
 const cvSwDe = htmlByFile["lebenslauf-software-qa.html"];
 const cvEn = htmlByFile["cv.html"];
 
+for (const [file, content] of [
+  ["index.html", indexHtml],
+  ["lebenslauf.html", htmlByFile["lebenslauf.html"]],
+  ["lebenslauf-software-qa.html", cvSwDe],
+  ["cv.html", cvEn]
+]) {
+  for (const claim of [/TrialAtlas/i, /Proprietary\s*·\s*UrhG/i, /Proprietär\s*·\s*UrhG/i, /QA Automation Engineer/i]) {
+    if (claim.test(content)) failures.push(`${file}: removed claim still present ${claim}`);
+  }
+}
+
 if (!indexHtml.includes("Junior IT &amp; Software Specialist")) {
   failures.push("index.html: missing updated main title");
 }

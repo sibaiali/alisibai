@@ -3,24 +3,8 @@ window.portfolioData = Object.freeze({
     {
       index: "02.1",
       status: "verified",
-      statusLabel: "Active Development",
-      title: "TrialAtlas (Global Free-Trial Discovery Platform)",
-      description: "A modern, responsive web application built with Next.js 15, TypeScript, Tailwind CSS, and Supabase (PostgreSQL 17, Frankfurt) to discover digital services offering free trials around the world.",
-      points: [
-        "Architected with Next.js 15 App Router, dynamic SEO metadata, and per-country trial condition overrides (pricing, currencies, trial durations, cancellation terms)",
-        "GDPR-compliant double opt-in email subscription pipeline with cryptographic tokens, rate limiting, and honeypot protection",
-        "Strict database security with Row Level Security (RLS) on all tables, automated migrations, and zero public write permissions"
-      ],
-      stack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL 17 RLS", "Proprietary (UrhG)"],
-      link: "https://github.com/sibaiali/trialatlas",
-      linkLabel: "Private repository",
-      external: true
-    },
-    {
-      index: "02.2",
-      status: "verified",
       statusLabel: "25/25 Tests · Live Sim",
-      title: "SmartPark Guardian AI (Smart Parking Management System)",
+      title: "SmartPark Guardian AI (Non-Commercial Learning Project)",
       description: "A barrier-free, intelligent, and accident-aware Python parking ecosystem with SQLite persistence, explainable space allocation, Guardian Shield security correlation, and A* garage simulation.",
       points: [
         "Implements barrier-free arrival/departure authorization, HMAC-SHA256 privacy badges, and 7-step walk-up digital key verification",
@@ -31,47 +15,63 @@ window.portfolioData = Object.freeze({
       link: "https://github.com/sibaiali/PMS",
       linkLabel: "Inspect repository",
       external: true
+    },
+    {
+      index: "02.2",
+      status: "prototype",
+      statusLabel: "Non-Commercial Prototype",
+      title: "VoidLumin (Real-Time API Prototype)",
+      description: "Interactive web modules integrating the Hume AI REST API for real-time JSON signal processing and state modeling.",
+      points: [
+        "Connects client-side JavaScript modules to REST endpoints and handles real-time structured JSON responses"
+      ],
+      stack: ["JavaScript ES6+", "REST API", "JSON", "AI Integration"],
+      link: "https://github.com/sibaiali",
+      linkLabel: "GitHub profile",
+      external: true
     }
   ],
   capabilities: [
     {
-      code: "SW",
-      title: "Software & web engineering",
+      code: "WEB",
+      title: "Web apps, code & databases",
       items: [
-        "JavaScript (ES6+) & DOM APIs",
-        "HTML5, CSS3 & responsive UI",
-        "SQL & relational data modeling",
+        "Python 3, JavaScript (ES6+), HTML5, CSS3",
+        "SQL (SQLite WAL, queries, PostgreSQL basics)",
         "CRUD internal web applications",
-        "Progressive Web Apps (PWA)",
-        "Client-side state & storage"
+        "REST APIs & JSON integration",
+        "C++ & Java (university & project foundations)"
       ]
     },
     {
-      code: "RT",
-      title: "Interactive systems & Game AI",
+      code: "SYS",
+      title: "Systems, networks & IT support",
       items: [
-        "Three.js & 3D browser rendering",
-        "Real-time update loops",
-        "Runtime telemetry pipelines",
-        "Markov next-state prediction",
-        "Leakage-safe online evaluation",
-        "Object pooling & F3 diagnostic HUD"
+        "Windows & Linux (administration foundations)",
+        "Updates, server maintenance & hardware rollouts",
+        "Active Directory (foundations)",
+        "Ethernet / TCP/IP & network migration",
+        "Currently learning: Microsoft Azure (AZ-900)"
       ]
     },
     {
-      code: "EP",
-      title: "Languages & engineering practices",
+      code: "AI",
+      title: "AI agents, testing & tooling",
       items: [
-        "Python (OOP & data structures)",
-        "C#, C++, C & Java foundations",
-        "Git & version control",
-        "Deterministic automated testing",
-        "Exception-safe instrumentation",
+        "AI agents & LLM API workflows",
+        "Unit & integration tests (16/16 & 25/25 suites)",
+        "Git & GitHub",
         "Technical documentation"
       ]
     }
   ],
   selectedTraining: [
+    {
+      name: "Microsoft Azure Fundamentals (AZ-900)",
+      provider: "Microsoft Learn",
+      detail: "Currently in progress · 2026",
+      status: "in-progress"
+    },
     {
       name: "Elements of AI",
       provider: "University of Helsinki & MinnaLearn",
@@ -79,9 +79,9 @@ window.portfolioData = Object.freeze({
       status: "verified"
     },
     {
-      name: "SQL, C#, C++ & Web Development",
-      provider: "Completed Technical Certifications",
-      detail: "Intermediate SQL, C#, C++, Java & Front-End Web · 2024",
+      name: "Intermediate SQL",
+      provider: "Completed Technical Course",
+      detail: "SQL Queries & Relational Databases · 2024",
       status: "verified"
     }
   ]
