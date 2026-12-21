@@ -4,7 +4,7 @@
   "private": true,
   "license": "UNLICENSED",
   "author": "Ali Sibai <alisibai01@gmail.com> (https://alisibai.vercel.app/)",
-  "description": "Proprietary Software, Web & Interactive Systems Engineering Portfolio of Ali Sibai. All Rights Reserved (UrhG).",
+  "description": "Portfolio website and CVs of Ali Sibai (B.Sc. Computer Engineering, Junior IT & Software Specialist).",
   "scripts": {
     "check": "node scripts/validate.mjs"
   },

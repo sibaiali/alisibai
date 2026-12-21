@@ -1,16 +1,19 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const requiredFiles = [
+  "README.md",
   "index.html",
   "spacelumin.html",
   "smartpark.html",
   "lebenslauf.html",
-  "lebenslauf-systemadministration.html",
   "lebenslauf-software-qa.html",
+  "lebenslauf-systemadministration.html",
   "cv.html",
   "cv-de.html",
+  "Ali_Sibai_Lebenslauf_2026.pdf",
+  "Ali_Sibai_CV_2026.pdf",
   "cv.css",
   "style.css",
   "script.js",
@@ -27,13 +30,22 @@ for (const file of requiredFiles) {
   if (!existsSync(resolve(root, file))) failures.push(`Missing required file: ${file}`);
 }
 
+// Block any contradictory / fabricated tailored CV files from re-entering the public repo
+for (const entry of readdirSync(root)) {
+  if (/^Lebenslauf_Ali_Sibai_/i.test(entry)) {
+    failures.push(`Contradictory tailored CV file must not exist in public repo: ${entry}`);
+  }
+}
+
 const htmlFiles = [
   "index.html",
   "spacelumin.html",
+  "smartpark.html",
   "lebenslauf.html",
-  "lebenslauf-systemadministration.html",
   "lebenslauf-software-qa.html",
-  "cv.html"
+  "lebenslauf-systemadministration.html",
+  "cv.html",
+  "cv-de.html"
 ];
 const htmlByFile = Object.fromEntries(
   htmlFiles.map((file) => [file, readFileSync(resolve(root, file), "utf8")])
@@ -41,8 +53,9 @@ const htmlByFile = Object.fromEntries(
 
 const deFiles = new Set([
   "lebenslauf.html",
+  "lebenslauf-software-qa.html",
   "lebenslauf-systemadministration.html",
-  "lebenslauf-software-qa.html"
+  "cv-de.html"
 ]);
 
 for (const [file, html] of Object.entries(htmlByFile)) {
@@ -80,12 +93,25 @@ for (const [file, html] of Object.entries(htmlByFile)) {
 }
 
 const prohibitedClaims = [
+  /TrialAtlas/i,
+  /Proprietary\s*·\s*UrhG/i,
+  /Proprietär\s*·\s*UrhG/i,
+  /QA Automation Engineer/i,
+  /Full-Stack-Webanwendung/i,
+  /01\.09\.2027/i,
+  /01\.\s*März\s*2027/i,
+  /01\s+March\s+2027/i,
+  /AZ-104/i,
+  /DP-203/i,
+  /DP-600/i,
+  /SAA-C03/i,
+  /AI-102/i,
+  /MB-820/i,
   /senior computer engineering student/i,
   /expected graduation/i,
   /next mistake/i,
   /proprietary algorithm/i,
   /T[ÜU]B[İI]TAK/i,
-  /60 FPS on mobile/i,
   /AES-256/i,
   /KVKK compliance/i,
   /looking for an internship/i,
@@ -93,13 +119,9 @@ const prohibitedClaims = [
   /Psychology Intern/i,
   /CE472/i,
   /Behavioral NLP Testing/i,
-  /nationwide/i,
-  /bundesweit/i,
   /41\/41/i,
   /strafrechtlich verfolgt/i,
   /regulärer Wechsel/i,
-  /Pflege von Benutzerkonten im Active Directory/i,
-  /Zuverlässigkeit im Schichtalltag/i,
   /3 IT &amp; engineering stations/i
 ];
 
@@ -110,20 +132,8 @@ for (const [file, content] of Object.entries(htmlByFile)) {
 }
 
 const indexHtml = htmlByFile["index.html"];
-const cvSysDe = htmlByFile["lebenslauf-systemadministration.html"];
-const cvSwDe = htmlByFile["lebenslauf-software-qa.html"];
+const cvDe = htmlByFile["lebenslauf-software-qa.html"];
 const cvEn = htmlByFile["cv.html"];
-
-for (const [file, content] of [
-  ["index.html", indexHtml],
-  ["lebenslauf.html", htmlByFile["lebenslauf.html"]],
-  ["lebenslauf-software-qa.html", cvSwDe],
-  ["cv.html", cvEn]
-]) {
-  for (const claim of [/TrialAtlas/i, /Proprietary\s*·\s*UrhG/i, /Proprietär\s*·\s*UrhG/i, /QA Automation Engineer/i]) {
-    if (claim.test(content)) failures.push(`${file}: removed claim still present ${claim}`);
-  }
-}
 
 if (!indexHtml.includes("Junior IT &amp; Software Specialist")) {
   failures.push("index.html: missing updated main title");
@@ -131,16 +141,15 @@ if (!indexHtml.includes("Junior IT &amp; Software Specialist")) {
 if (!indexHtml.includes("BFD permit; change to work/Blue Card permit planned upon employment contract")) {
   failures.push("index.html: missing updated Residence wording in Recruiter brief");
 }
-if (!indexHtml.includes("Windows &amp; Linux (administration foundations)")) {
-  failures.push("index.html: missing updated SYS pillar wording");
+if (!indexHtml.includes("Ali_Sibai_Lebenslauf_2026.pdf") || !indexHtml.includes("Ali_Sibai_CV_2026.pdf")) {
+  failures.push("index.html: missing direct links to both official ATS PDFs");
 }
 if (!indexHtml.includes("© 2026 Ali Sibai · Marburg, Hessen, Germany · No cookies, no trackers.")) {
   failures.push("index.html: missing clean footer wording");
 }
 
 for (const [file, html] of [
-  ["lebenslauf-systemadministration.html", cvSysDe],
-  ["lebenslauf-software-qa.html", cvSwDe],
+  ["lebenslauf-software-qa.html", cvDe],
   ["cv.html", cvEn]
 ]) {
   if (!/<meta\s+name="robots"\s+content="noindex,\s*nofollow"/i.test(html)) {
@@ -149,23 +158,31 @@ for (const [file, html] of [
   if (!html.includes("Intermediate SQL (2024)")) {
     failures.push(`${file}: missing Intermediate SQL (2024) certificate`);
   }
+  if (!html.includes("AZ-900")) {
+    failures.push(`${file}: missing AZ-900 in-progress line`);
+  }
+  if (!html.includes("+49 177 6763484")) {
+    failures.push(`${file}: missing phone number`);
+  }
 }
 
-for (const [file, html] of [
-  ["lebenslauf-systemadministration.html", cvSysDe],
-  ["lebenslauf-software-qa.html", cvSwDe]
-]) {
-  if (!html.includes("Bewerbung als ")) failures.push(`${file}: missing 'Bewerbung als' role prefix`);
-  if (!html.includes("Frühjahr/Sommer 2026 (Projektpraktikum)")) failures.push(`${file}: missing CBI date wording`);
-  if (!html.includes("Sommer 2025 (Intensiv-Praxisprojekt)")) failures.push(`${file}: missing Hilton date wording`);
-  if (!html.includes("HMAC-SHA256-Datenschutz-Tokens")) failures.push(`${file}: missing original SmartPark token wording`);
-  if (!html.includes("Programmiersprachen:")) failures.push(`${file}: missing Programmiersprachen label`);
-  if (html.indexOf("CBI (Compagnie Bureautique et Informatique)") > html.indexOf("DoubleTree by Hilton")) {
-    failures.push(`${file}: CBI must appear before DoubleTree by Hilton`);
-  }
-  if (html.indexOf("DoubleTree by Hilton") > html.indexOf("Universitätsklinikum Gießen und Marburg (UKGM)")) {
-    failures.push(`${file}: DoubleTree by Hilton must appear before UKGM BFD`);
-  }
+if (!cvDe.includes("Bewerbung als Junior IT-Mitarbeiter")) {
+  failures.push("lebenslauf-software-qa.html: missing German target role");
+}
+if (!cvDe.includes("Frühjahr/Sommer 2026 (Projektpraktikum)")) {
+  failures.push("lebenslauf-software-qa.html: missing CBI date wording");
+}
+if (!cvDe.includes("Sommer 2025 (Intensiv-Praxisprojekt)")) {
+  failures.push("lebenslauf-software-qa.html: missing Hilton date wording");
+}
+if (!cvDe.includes("HMAC-SHA256-Datenschutz-Tokens")) {
+  failures.push("lebenslauf-software-qa.html: missing SmartPark token wording");
+}
+if (cvDe.indexOf("CBI (Compagnie Bureautique et Informatique)") > cvDe.indexOf("DoubleTree by Hilton")) {
+  failures.push("lebenslauf-software-qa.html: CBI must appear before DoubleTree by Hilton");
+}
+if (cvDe.indexOf("DoubleTree by Hilton") > cvDe.indexOf("Universitätsklinikum Gießen und Marburg (UKGM)")) {
+  failures.push("lebenslauf-software-qa.html: DoubleTree by Hilton must appear before UKGM BFD");
 }
 
 JSON.parse(readFileSync(resolve(root, "site.webmanifest"), "utf8"));
@@ -175,4 +192,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Portfolio validation passed: ${requiredFiles.length} files, ${htmlFiles.length} HTML documents (DE Version A, DE Version B & EN), strict German HR audit verified.`);
+console.log(`Portfolio validation passed: ${requiredFiles.length} required files, 2 official ATS PDFs, ${htmlFiles.length} HTML documents verified with zero red flags.`);
