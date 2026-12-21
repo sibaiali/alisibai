@@ -114,7 +114,7 @@ const cvSysDe = htmlByFile["lebenslauf-systemadministration.html"];
 const cvSwDe = htmlByFile["lebenslauf-software-qa.html"];
 const cvEn = htmlByFile["cv.html"];
 
-if (!indexHtml.includes("Junior Software Engineer")) {
+if (!indexHtml.includes("Junior IT &amp; Software Specialist")) {
   failures.push("index.html: missing updated main title");
 }
 if (!indexHtml.includes("BFD permit; change to work/Blue Card permit planned upon employment contract")) {
