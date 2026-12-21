@@ -114,10 +114,10 @@ const cvSysDe = htmlByFile["lebenslauf-systemadministration.html"];
 const cvSwDe = htmlByFile["lebenslauf-software-qa.html"];
 const cvEn = htmlByFile["cv.html"];
 
-if (!indexHtml.includes("Junior Cloud &amp; System Engineer")) {
+if (!indexHtml.includes("Junior Software Engineer")) {
   failures.push("index.html: missing updated main title");
 }
-if (!indexHtml.includes("BFD permit until 08/2027; work/Blue Card permit change planned upon contract")) {
+if (!indexHtml.includes("BFD permit; change to work/Blue Card permit planned upon employment contract")) {
   failures.push("index.html: missing updated Residence wording in Recruiter brief");
 }
 if (!indexHtml.includes("Windows &amp; Linux (administration foundations)")) {
