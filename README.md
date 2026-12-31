@@ -1,6 +1,6 @@
 # Ali Sibai | Engineering Portfolio
 
-Personal portfolio website for **Ali Sibai** — **B.Sc. Computer Engineering** (Altınbaş University, 2026; Anabin **H+**, equivalent to a German Bachelor's degree, EU Blue Card eligible), based in Marburg, Hessen and open to relocating anywhere in Germany.
+Personal portfolio website for **Ali Sibai** — **B.Sc. Computer Engineering** (Altınbaş University, 2026; university in Anabin: **H+**), based in Marburg, Hessen.
 
 **Live site:** https://alisibai.vercel.app/
 
@@ -21,9 +21,9 @@ Personal portfolio website for **Ali Sibai** — **B.Sc. Computer Engineering** 
 All projects in this portfolio are private, non-commercial learning and university projects.
 
 ## Stack & Languages
-- **Core:** Python 3, JavaScript (ES6+), SQL (SQLite WAL, PostgreSQL basics), HTML5/CSS3, REST APIs, C++ & Java (foundations)
+- **Core:** Python 3, JavaScript (ES6+), SQL, SQLite, PostgreSQL (basics), CRUD, HTML5, CSS3, REST APIs, JSON; C++ & Java (foundations)
 - **Systems & Cloud:** Windows & Linux (updates, servers, networks), Active Directory (foundations), AI Agents / LLM APIs, **Microsoft Azure Fundamentals (AZ-900, in progress)**
-- **Languages:** English `C1` (fluent, daily working language) · German `B1–B2` (second language, daily at work) · French & Arabic `Native`
+- **Languages:** English `fluent` (TOEFL iBT) · German `daily in hospital shift work; telc B2 planned (Spring 2027)` · French & Arabic `Native`
 
 ## Local Check
 ```bash

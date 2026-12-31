@@ -138,7 +138,7 @@ const cvEn = htmlByFile["cv.html"];
 if (!indexHtml.includes("Junior IT &amp; Software Specialist")) {
   failures.push("index.html: missing updated main title");
 }
-if (!indexHtml.includes("BFD permit; change to work/Blue Card permit planned upon employment contract")) {
+if (!indexHtml.includes("BFD permit; change to work permit planned upon employment contract")) {
   failures.push("index.html: missing updated Residence wording in Recruiter brief");
 }
 if (!indexHtml.includes("Ali_Sibai_Lebenslauf_2026.pdf") || !indexHtml.includes("Ali_Sibai_CV_2026.pdf")) {
